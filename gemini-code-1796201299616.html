@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cannelle & Matthis — Naissance de notre bébé 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: { 50: '#FDFBF7', 100: '#F8F3EB', 200: '#EFE6D8' },
+            terracotta: { 50: '#FDF5F2', 100: '#FAE6DF', 400: '#D97B5C', 500: '#C86446', 600: '#B05034' },
+            sage: { 50: '#F4F7F4', 100: '#E4ECE5', 200: '#C8D8CA', 500: '#6E8F73', 600: '#557359', 700: '#3E5742' },
+            sand: { 800: '#3D352E', 600: '#6B5E53', 400: '#9C8E82' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-50 text-sand-800 font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-600">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-sand-800 text-cream-50 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-sand-600/30">
+      <span id="toast-icon" class="text-xl">✨</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-9 h-9 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center text-lg shadow-sm shrink-0">🌿</span>
+        <span id="nav-couple-title" class="font-serif font-semibold text-base sm:text-lg text-sand-800 tracking-tight truncate">Cannelle & Matthis</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#liste" class="hidden sm:inline-flex text-sm font-medium text-sand-600 hover:text-sand-800 px-3 py-2 rounded-xl transition-colors">Voir la liste</a>
+        <a href="#livre-dor" class="hidden sm:inline-flex text-sm font-medium text-sand-600 hover:text-sand-800 px-3 py-2 rounded-xl transition-colors">Petits mots</a>
+        <button id="nav-cagnotte-btn" class="bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+          <span>💛</span>
+          <span>Cagnotte OnParticipe</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-16 px-4 sm:px-6">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-sage-100/70 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-12 -right-24 w-80 h-80 bg-terracotta-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100/90 border border-sage-200 text-sage-700 text-xs sm:text-sm font-semibold mb-5 shadow-sm">
+        <span>🤍</span>
+        <span>Une belle aventure se prépare pour 2027</span>
+      </div>
+
+      <h1 id="hero-main-title" class="font-serif text-3xl sm:text-5xl font-bold text-sand-800 leading-tight mb-4">
+        Cannelle & Matthis — <span class="text-terracotta-500 italic">Naissance de notre bébé 2027</span>
+      </h1>
+
+      <p class="text-sand-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+        Votre présence, votre affection et vos gentilles attentions sont déjà notre plus beau cadeau.
+        Pour ceux qui nous demandent comment nous aider à préparer l’arrivée de notre petit bout, <strong>tout est 100 % libre</strong> :
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left max-w-4xl mx-auto mb-6">
+        <!-- Option 1 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg shadow-sand-800/5 border-2 border-terracotta-200/80 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full mb-3">
+              <span>Option 1 • La plus simple</span>
+            </div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-sand-800 mb-2">Participer librement à la cagnotte</h2>
+            <p class="text-sm text-sand-600 leading-relaxed mb-4">
+              Vous ne savez pas quoi choisir ou préférez nous laisser acheter au fur et à mesure ? Faites une participation libre sur notre cagnotte <strong>OnParticipe</strong> (sans obligation de montant ni d’article).
+            </p>
+            <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-200 mb-4">
+              <label for="quick-intention" class="block text-xs font-semibold text-sand-700 mb-1">
+                Préciser votre prénom / une petite intention (facultatif) :
+              </label>
+              <input type="text" id="quick-intention" placeholder="Ex : Léa — Pour la poussette ou les premiers soins..."
+                class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-xs sm:text-sm focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+
+          <div>
+            <button id="hero-cagnotte-btn" class="w-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.99] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md shadow-terracotta-500/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+              <span>💛</span>
+              <span>Participer librement sur OnParticipe</span>
+            </button>
+            <p id="sync-status" class="text-[11px] text-center text-sage-700 font-semibold mt-2">
+              ⏳ Connexion à la liste partagée...
+            </p>
+          </div>
+        </div>
+
+        <!-- Option 2 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg shadow-sand-800/5 border border-cream-200 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sage-700 bg-sage-50 px-3 py-1 rounded-full mb-3">
+              <span>Option 2 • Coup de cœur précis</span>
+            </div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-sand-800 mb-2">Choisir un article dans la liste</h2>
+            <p class="text-sm text-sand-600 leading-relaxed mb-4">
+              Vous avez envie d’offrir ou de financer quelque chose en particulier ? Parcourez nos besoins ci-dessous et <strong>cochez l’article choisi</strong> pour éviter les doublons !
+            </p>
+
+            <div class="bg-cream-50 rounded-2xl p-3.5 border border-cream-200 flex items-center justify-around text-center mb-4">
+              <div>
+                <span id="stat-available" class="block font-serif text-xl font-bold text-sand-800">0</span>
+                <span class="text-xs text-sand-600">Idées disponibles</span>
+              </div>
+              <div class="h-8 w-px bg-cream-200"></div>
+              <div>
+                <span id="stat-reserved" class="block font-serif text-xl font-bold text-sage-700">0</span>
+                <span class="text-xs text-sage-700">Déjà choisies</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#liste" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3.5 px-5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+            <span>Découvrir les idées ci-dessous</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste -->
+  <main id="liste" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="text-center max-w-2xl mx-auto mb-7">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand-800 mb-2">Notre liste d’essentiels pour accueillir bébé</h2>
+      <p class="text-sm sm:text-base text-sand-600">
+        Aucun modèle ni prix n’est imposé : vous pouvez participer via OnParticipe ou l’offrir directement, puis le cocher ici pour prévenir les autres proches en direct.
+      </p>
+    </div>
+
+    <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+    <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+  </main>
+
+  <!-- Livre d'Or -->
+  <section id="livre-dor" class="bg-cream-100/80 border-y border-cream-200 py-14 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-9">
+        <span class="inline-block text-2xl mb-2">💌</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand-800 mb-2">Petits mots pour Cannelle, Matthis & Bébé</h2>
+        <p class="text-sm sm:text-base text-sand-600">Laissez-nous un petit mot doux, un conseil de jeune parent ou une idée de prénom !</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
+        <form id="guestbook-form" class="md:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-cream-200 space-y-4">
+          <div>
+            <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-sand-600 mb-1.5">Votre prénom / famille</label>
+            <input type="text" id="guest-name" required placeholder="Ex : Camille & Thomas"
+              class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 focus:outline-none focus:border-sage-500 text-sm" />
+          </div>
+          <div>
+            <label for="guest-message" class="block text-xs font-semibold uppercase tracking-wider text-sand-600 mb-1.5">Votre petit mot</label>
+            <textarea id="guest-message" rows="3" required placeholder="Félicitations à tous les deux ! Hâte de rencontrer ce bébé en 2027..."
+              class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 focus:outline-none focus:border-sage-500 text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors shadow-sm">
+            Publier mon message ✨
+          </button>
+        </form>
+
+        <div id="guestbook-list" class="md:col-span-3 space-y-3.5 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cream-50 py-10 px-4 sm:px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <p class="font-serif italic text-lg text-sand-800">« Merci du fond du cœur pour votre amour et votre soutien dans cette belle aventure. »</p>
+      <p id="footer-signature" class="text-xs text-sand-600">Cannelle & Matthis • 2027</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="copy-link-btn" class="px-4 py-2.5 rounded-xl bg-white border border-cream-200 hover:border-sand-400 text-sand-800 text-xs font-semibold shadow-sm transition-all flex items-center gap-2">
+          <span>🔗</span>
+          <span>Copier le lien à partager</span>
+        </button>
+
+        <button id="open-parents-btn" class="px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition-all flex items-center gap-2">
+          <span>⚙️</span>
+          <span>Mode Parents (Gérer la liste)</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal : Choisir un article -->
+  <div id="choose-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sand-800/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-cream-200 relative">
+      <button id="close-choose-btn" aria-label="Fermer" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-sand-600 font-bold">✕</button>
+
+      <div class="text-center mb-5">
+        <div id="modal-item-icon" class="w-14 h-14 rounded-2xl bg-cream-100 flex items-center justify-center text-3xl mx-auto mb-3">🍼</div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-50 px-2.5 py-1 rounded-full">Choix d’un article</span>
+        <h3 id="modal-item-title" class="font-serif text-xl font-bold text-sand-800 mt-2">Article</h3>
+        <p id="modal-item-desc" class="text-xs sm:text-sm text-sand-600 mt-1"></p>
+      </div>
+
+      <div class="space-y-3.5 mb-5">
+        <div>
+          <label for="chooser-name" class="block text-xs font-semibold text-sand-700 mb-1">Votre prénom (pour que les autres sachent qui l’a choisi) :</label>
+          <input type="text" id="chooser-name" placeholder="Ex : Tata Sarah, Papi, Julie..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-500" />
+        </div>
+        <div>
+          <label for="chooser-note" class="block text-xs font-semibold text-sand-700 mb-1">Précision ou petit mot (facultatif) :</label>
+          <input type="text" id="chooser-note" placeholder="Ex : Je participe sur OnParticipe pour ça / Je vous l’apporte !"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-500" />
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="confirm-cagnotte-btn" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold py-3.5 px-4 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+          <span>💛</span>
+          <span>Cocher l’article & participer sur OnParticipe</span>
+        </button>
+        <button id="confirm-only-btn" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3 px-4 rounded-2xl transition-colors text-xs sm:text-sm">
+          ✓ Juste cocher l’article (je l’achète de mon côté)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal : Mode Parents -->
+  <div id="parents-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sand-800/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-cream-200 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-parents-btn" aria-label="Fermer" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-sand-600 font-bold">✕</button>
+
+      <div class="mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage-700 bg-sage-100 px-3 py-1 rounded-full mb-2">Espace Cannelle & Matthis</span>
+        <h3 class="font-serif text-2xl font-bold text-sand-800">Gérer votre liste partagée</h3>
+      </div>
+
+      <div class="space-y-5">
+        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
+          <h4 class="font-semibold text-sm text-sand-800">1. Ajouter une idée à la liste</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="new-item-title" placeholder="Ex : Transat bébé"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-sage-500" />
+            <select id="new-item-category" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-sage-500">
+              <option value="chambre">🛏️ Chambre & Sommeil</option>
+              <option value="sorties">🚼 Sorties & Voyages</option>
+              <option value="bain">🛁 Salle de bain & Soins</option>
+              <option value="change">🧷 Change au quotidien</option>
+              <option value="repas">🍼 Repas</option>
+              <option value="sac-vetements">👕 Sac à langer & Vêtements</option>
+              <option value="eveil">🧸 Éveil & Confort</option>
+            </select>
+          </div>
+          <input type="text" id="new-item-desc" placeholder="Petite description libre"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-sage-500" />
+          <button id="add-item-btn" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors">
+            + Ajouter cet article pour tous
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs text-sand-600">Remettre tous les articles disponibles ?</span>
+          <button id="reset-checks-btn" class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-sand-700 text-xs font-semibold transition-colors">
+            Décocher tout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (v10 modulaires) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc, onSnapshot, query, orderBy, serverTimestamp, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. COLLEZ ICI VOTRE CONFIGURATION FIREBASE (obtenue à l'étape 1)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "VOTRE_API_KEY",
+      authDomain: "VOTRE_PROJET.firebaseapp.com",
+      projectId: "VOTRE_PROJET",
+      storageBucket: "VOTRE_PROJET.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:xxxxxxxxxxxx"
+    };
+
+    const CAGNOTTE_URL = "https://www.onparticipe.fr/c/iR4CvsFx";
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Tout voir', icon: '✨' },
+      { id: 'chambre', label: 'Chambre & Sommeil', icon: '🛏️' },
+      { id: 'sorties', label: 'Sorties & Voyages', icon: '🚼' },
+      { id: 'bain', label: 'Salle de bain & Soins', icon: '🛁' },
+      { id: 'change', label: 'Change', icon: '🧷' },
+      { id: 'repas', label: 'Repas', icon: '🍼' },
+      { id: 'sac-vetements', label: 'Sac à langer & Vêtements', icon: '👕' },
+      { id: 'eveil', label: 'Éveil & Confort', icon: '🧸' },
+    ];
+
+    const DEFAULT_ITEMS = [
+      { id: 'cododo', order: 1, category: 'chambre', icon: '🌙', title: 'Lit cododo ou lit à barreaux', desc: 'Pour les premières nuits tout près de nous, puis sa propre chambre.' },
+      { id: 'matelas-draps', order: 2, category: 'chambre', icon: '🛏️', title: 'Matelas bébé, alèses & draps-housses', desc: 'Matelas ferme respirant avec 2 alèses imperméables et draps doux.' },
+      { id: 'gigoteuses', order: 3, category: 'chambre', icon: '☁️', title: 'Gigoteuses / Turbulettes', desc: '2 ou 3 gigoteuses confortables pour dormir bien au chaud en sécurité.' },
+      { id: 'babyphone', order: 4, category: 'chambre', icon: '📡', title: 'Babyphone (audio ou vidéo)', desc: 'Pour garder un œil et une oreille sereine pendant les siestes.' },
+      { id: 'veilleuse', order: 5, category: 'chambre', icon: '✨', title: 'Veilleuse douce & thermomètre de chambre', desc: 'Lumière tamisée idéale pour les réveils nocturnes.' },
+      { id: 'poussette', order: 6, category: 'sorties', icon: '🚼', title: 'Poussette (nacelle / cosy)', desc: 'Maniable et pratique pour toutes nos balades en famille.' },
+      { id: 'siege-auto', order: 7, category: 'sorties', icon: '🚗', title: 'Siège auto homologué (naissance)', desc: 'Coque / cosy ou siège évolutif pour voyager en toute sécurité.' },
+      { id: 'porte-bebe', order: 8, category: 'sorties', icon: '🤱', title: 'Porte-bébé physiologique ou écharpe', desc: 'Pour garder bébé tout contre nous en balade ou à la maison.' },
+      { id: 'baignoire', order: 9, category: 'bain', icon: '🛁', title: 'Baignoire bébé & thermomètre de bain', desc: 'Confortable dès la naissance avec transat ou support pratique.' },
+      { id: 'capes-bain', order: 10, category: 'bain', icon: '🧖', title: 'Lot de capes de bain douces', desc: '2 ou 3 grandes capes bien absorbantes pour la sortie du bain.' },
+      { id: 'trousse-soin', order: 11, category: 'bain', icon: '🩺', title: 'Trousse de soin & thermomètre médical', desc: 'Ciseaux bouts ronds, brosse douce, mouche-bébé, sérum phy.' },
+      { id: 'matelas-langer', order: 12, category: 'change', icon: '🧼', title: 'Plan / matelas à langer & housses', desc: 'Avec rebords sécurisés et housses lavables pour tourner facilement.' },
+      { id: 'couches-soins', order: 13, category: 'change', icon: '🌿', title: 'Stock de couches, liniment & cotons', desc: 'Les indispensables du quotidien qui partent à toute vitesse !' },
+      { id: 'coussin-allaitement', order: 14, category: 'repas', icon: '🤍', title: 'Coussin d’allaitement / de maternité', desc: 'Super utile dès la grossesse puis pour nourrir bébé confortablement.' },
+      { id: 'biberons-langes', order: 15, category: 'repas', icon: '🍼', title: 'Biberons, goupillon & lot de langes', desc: 'Des langes et bavoirs en quantité (on n’en a jamais trop !).' },
+      { id: 'chaise-haute', order: 16, category: 'repas', icon: '🪑', title: 'Chaise haute évolutive', desc: 'Pour partager les repas à table dès la diversification alimentaire.' },
+      { id: 'sac-a-langer', order: 17, category: 'sac-vetements', icon: '🎒', title: 'Sac à langer & tapis à langer nomade', desc: 'Bien compartimenté pour avoir tout sous la main en déplacement.' },
+      { id: 'trousseau-vetements', order: 18, category: 'sac-vetements', icon: '👶', title: 'Bodies, pyjamas & petites tenues (1 à 6 mois)', desc: 'Bodies ouverture croisée, pyjamas confortables, chaussettes et bonnet.' },
+      { id: 'tapis-eveil', order: 19, category: 'eveil', icon: '🌿', title: 'Tapis d’éveil confortable', desc: 'Un espace doux au sol pour ses premières découvertes.' },
+      { id: 'transat', order: 20, category: 'eveil', icon: '🪑', title: 'Transat bébé', desc: 'Pratique pour installer bébé en sécurité près de nous dans le salon.' },
+      { id: 'doudou-jouets', order: 21, category: 'eveil', icon: '🧸', title: 'Premier doudou & petits hochets', desc: 'Doudou tout doux (en double au cas où !) et livres en tissu.' }
+    ];
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+    const itemsCol = collection(db, "items");
+    const messagesCol = collection(db, "messages");
+
+    let activeCategory = 'all';
+    let selectedItemId = null;
+    let items = [];
+    let messages = [];
+
+    // Initialisation automatique des articles dans Firestore au 1er lancement
+    async function seedItemsIfEmpty() {
+      const snap = await getDocs(itemsCol);
+      if (snap.empty) {
+        for (const item of DEFAULT_ITEMS) {
+          await setDoc(doc(db, "items", item.id), {
+            ...item,
+            checked: false,
+            checkedBy: "",
+            note: ""
+          });
+        }
+      }
+    }
+
+    // Écoute en temps réel des articles
+    onSnapshot(query(itemsCol, orderBy("order", "asc")), (snapshot) => {
+      items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('sync-status').textContent = '✓ Liste synchronisée en direct • Montant libre';
+      renderItems();
+    }, (error) => {
+      console.error(error);
+      document.getElementById('sync-status').textContent = '⚠️ Vérifiez la configuration Firebase dans le code';
+    });
+
+    // Écoute en temps réel du livre d'or
+    onSnapshot(query(messagesCol, orderBy("createdAt", "desc")), (snapshot) => {
+      messages = snapshot.docs.map(d => d.data());
+      renderGuestbook();
+    });
+
+    seedItemsIfEmpty();
+
+    // --- UI & INTERACTIONS ---
+    let toastTimeout;
+    function showToast(text, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function openCagnotte() {
+      showToast('Ouverture de la cagnotte OnParticipe...', '💛');
+      window.open(CAGNOTTE_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('nav-cagnotte-btn').addEventListener('click', openCagnotte);
+
+    document.getElementById('hero-cagnotte-btn').addEventListener('click', async () => {
+      const intentionInput = document.getElementById('quick-intention');
+      const intention = intentionInput.value.trim();
+      if (intention) {
+        await addDoc(messagesCol, {
+          name: 'Participation cagnotte',
+          message: intention,
+          dateLabel: new Date().toLocaleDateString('fr-FR'),
+          createdAt: serverTimestamp()
+        });
+        intentionInput.value = '';
+      }
+      openCagnotte();
+    });
+
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button data-cat="${cat.id}"
+          class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+            activeCategory === cat.id
+              ? 'bg-sand-800 text-cream-50 shadow-sm'
+              : 'bg-white text-sand-600 hover:bg-cream-100 border border-cream-200'
+          }">
+          <span>${cat.icon}</span>
+          <span>${cat.label}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderItems();
+        });
+      });
+    }
+
+    function renderItems() {
+      const grid = document.getElementById('items-grid');
+      const filtered = activeCategory === 'all' ? items : items.filter(i => i.category === activeCategory);
+
+      const checkedCount = items.filter(i => i.checked).length;
+      document.getElementById('stat-available').textContent = items.length - checkedCount;
+      document.getElementById('stat-reserved').textContent = checkedCount;
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-3xl p-5 sm:p-6 border ${item.checked ? 'border-sage-200 bg-sage-50/50' : 'border-cream-200'} shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3.5">
+              <div class="w-11 h-11 rounded-2xl ${item.checked ? 'bg-sage-100' : 'bg-cream-100'} flex items-center justify-center text-2xl shrink-0">
+                ${item.icon}
+              </div>
+              <div>
+                ${item.checked
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">✓ Déjà choisi</span>`
+                  : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream-100 text-sand-600 text-xs font-medium">Disponible</span>`
+                }
+              </div>
+            </div>
+
+            <h3 class="font-serif text-lg font-bold leading-snug mb-1.5 ${item.checked ? 'text-sand-600 line-through decoration-sage-500/60' : 'text-sand-800'}">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-sand-600 leading-relaxed mb-4">${escapeHtml(item.desc)}</p>
+
+            ${item.checked && (item.checkedBy || item.note) ? `
+              <div class="mb-4 px-3 py-2 rounded-xl bg-white/80 border border-sage-200/80 text-xs text-sage-700">
+                ${item.checkedBy ? `<p class="font-semibold">Choisi par ${escapeHtml(item.checkedBy)}</p>` : ''}
+                ${item.note ? `<p class="italic text-sand-600 mt-0.5">« ${escapeHtml(item.note)} »</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          ${item.checked
+            ? `<button data-uncheck="${item.id}" class="uncheck-btn w-full py-2.5 px-4 rounded-2xl text-xs font-semibold bg-white border border-sage-200 text-sage-700 hover:bg-sage-50 transition-colors">
+                ✓ Déjà coché (cliquer pour annuler)
+              </button>`
+            : `<button data-choose="${item.id}" class="choose-btn w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-terracotta-50 hover:bg-terracotta-500 text-terracotta-600 hover:text-white border border-terracotta-100 transition-all flex items-center justify-center gap-2">
+                <span>🎁</span>
+                <span>Choisir / Cocher cet article</span>
+              </button>`
+          }
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.choose-btn').forEach(btn => {
+        btn.addEventListener('click', () => openChooseModal(btn.dataset.choose));
+      });
+      grid.querySelectorAll('.uncheck-btn').forEach(btn => {
+        btn.addEventListener('click', () => uncheckItem(btn.dataset.uncheck));
+      });
+    }
+
+    function openChooseModal(itemId) {
+      selectedItemId = itemId;
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modal-item-icon').textContent = item.icon;
+      document.getElementById('modal-item-title').textContent = item.title;
+      document.getElementById('modal-item-desc').textContent = item.desc;
+      document.getElementById('chooser-name').value = '';
+      document.getElementById('chooser-note').value = '';
+
+      const modal = document.getElementById('choose-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeChooseModal() {
+      const modal = document.getElementById('choose-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-choose-btn').addEventListener('click', closeChooseModal);
+
+    async function markItemChecked() {
+      const item = items.find(i => i.id === selectedItemId);
+      if (!item) return;
+
+      const name = document.getElementById('chooser-name').value.trim();
+      const note = document.getElementById('chooser-note').value.trim();
+
+      await updateDoc(doc(db, "items", item.id), {
+        checked: true,
+        checkedBy: name,
+        note: note
+      });
+
+      if (name && note) {
+        await addDoc(messagesCol, {
+          name,
+          message: `Pour "${item.title}" : ${note}`,
+          dateLabel: new Date().toLocaleDateString('fr-FR'),
+          createdAt: serverTimestamp()
+        });
+      }
+
+      closeChooseModal();
+      return item;
+    }
+
+    document.getElementById('confirm-cagnotte-btn').addEventListener('click', async () => {
+      const item = await markItemChecked();
+      showToast(`"${item ? item.title : 'Article'}" coché pour tout le monde !`, '💛');
+      openCagnotte();
+    });
+
+    document.getElementById('confirm-only-btn').addEventListener('click', async () => {
+      const item = await markItemChecked();
+      showToast(`Merci ! "${item ? item.title : 'L’article'}" est bien coché en direct.`, '✅');
+    });
+
+    async function uncheckItem(itemId) {
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+      await updateDoc(doc(db, "items", item.id), {
+        checked: false,
+        checkedBy: "",
+        note: ""
+      });
+      showToast(`"${item.title}" est de nouveau disponible.`, '↺');
+    }
+
+    // --- MODE PARENTS ---
+    const parentsModal = document.getElementById('parents-modal');
+    document.getElementById('open-parents-btn').addEventListener('click', () => {
+      parentsModal.classList.remove('hidden');
+      parentsModal.classList.add('flex');
+    });
+    document.getElementById('close-parents-btn').addEventListener('click', () => {
+      parentsModal.classList.add('hidden');
+      parentsModal.classList.remove('flex');
+    });
+
+    document.getElementById('add-item-btn').addEventListener('click', async () => {
+      const title = document.getElementById('new-item-title').value.trim();
+      const category = document.getElementById('new-item-category').value;
+      const desc = document.getElementById('new-item-desc').value.trim() || 'Idée ajoutée par Cannelle & Matthis.';
+
+      if (!title) {
+        showToast('Indiquez un nom pour l’article à ajouter.', '⚠️');
+        return;
+      }
+
+      const catObj = CATEGORIES.find(c => c.id === category);
+      const newId = 'custom-' + Date.now();
+      await setDoc(doc(db, "items", newId), {
+        id: newId,
+        order: items.length + 1,
+        category,
+        icon: catObj ? catObj.icon : '🎁',
+        title,
+        desc,
+        checked: false,
+        checkedBy: '',
+        note: ''
+      });
+
+      document.getElementById('new-item-title').value = '';
+      document.getElementById('new-item-desc').value = '';
+      showToast(`"${title}" ajouté à la liste partagée !`, '✨');
+    });
+
+    document.getElementById('reset-checks-btn').addEventListener('click', async () => {
+      for (const item of items) {
+        if (item.checked) {
+          await updateDoc(doc(db, "items", item.id), { checked: false, checkedBy: '', note: '' });
+        }
+      }
+      parentsModal.classList.add('hidden');
+      parentsModal.classList.remove('flex');
+      showToast('Tous les articles ont été décochés.', '🔄');
+    });
+
+    // --- LIVRE D'OR ---
+    function renderGuestbook() {
+      const list = document.getElementById('guestbook-list');
+      if (messages.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+            <p class="text-xs sm:text-sm text-sand-600">Soyez les premiers à laisser un petit mot à Cannelle & Matthis ! 💛</p>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = messages.map(msg => `
+        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serif font-bold text-sand-800 text-sm">${escapeHtml(msg.name)}</span>
+            <span class="text-[11px] text-sand-400">${escapeHtml(msg.dateLabel || '')}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-600 leading-relaxed">${escapeHtml(msg.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('guestbook-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const msgInput = document.getElementById('guest-message');
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      await addDoc(messagesCol, {
+        name,
+        message,
+        dateLabel: new Date().toLocaleDateString('fr-FR'),
+        createdAt: serverTimestamp()
+      });
+
+      nameInput.value = '';
+      msgInput.value = '';
+      showToast('Merci pour votre gentil petit mot !', '💌');
+    });
+
+    // --- COPIE DU LIEN ---
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast('Lien copié ! Vous pouvez le coller sur WhatsApp.', '📋');
+        });
+      }
+    });
+
+    renderFilters();
+  </script>
+</body>
+</html>
