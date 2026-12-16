@@ -49,7 +49,6 @@
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <a href="#liste" class="hidden sm:inline-flex text-sm font-medium text-sand-600 hover:text-sand-800 px-3 py-2 rounded-xl transition-colors">Voir la liste</a>
-        <a href="#livre-dor" class="hidden sm:inline-flex text-sm font-medium text-sand-600 hover:text-sand-800 px-3 py-2 rounded-xl transition-colors">Petits mots</a>
         <button type="button" onclick="window.open('https://www.onparticipe.fr/c/iR4CvsFx', '_blank')"
           class="cursor-pointer bg-camel-500 hover:bg-camel-600 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
           <span>💛</span>
@@ -123,13 +122,6 @@
             <p class="text-sm text-sand-600 leading-relaxed mb-4">
               Vous préférez nous laisser acheter au fur et à mesure ? Faites une participation libre sur notre cagnotte <strong>OnParticipe</strong> (aucun montant n’est affiché ici).
             </p>
-            <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-200 mb-4">
-              <label for="quick-intention" class="block text-xs font-semibold text-sand-700 mb-1">
-                Préciser votre prénom / une petite intention (facultatif) :
-              </label>
-              <input type="text" id="quick-intention" placeholder="Ex : Léa — Pour la poussette ou les premiers soins..."
-                class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-xs sm:text-sm focus:outline-none focus:border-camel-500" />
-            </div>
           </div>
 
           <div>
@@ -197,37 +189,6 @@
     <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
   </main>
 
-  <!-- Livre d'Or -->
-  <section id="livre-dor" class="bg-cream-100/80 border-y border-cream-200 py-14 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-9">
-        <span class="inline-block text-2xl mb-2">💌</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand-800 mb-2">Petits mots pour Cannelle, Matthis & Bébé</h2>
-        <p class="text-sm sm:text-base text-sand-600">Laissez-nous un petit mot doux, un conseil de jeune parent ou une idée de prénom !</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-        <form id="guestbook-form" class="md:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-cream-200 space-y-4">
-          <div>
-            <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-sand-600 mb-1.5">Votre prénom / famille</label>
-            <input type="text" id="guest-name" required placeholder="Ex : Camille & Thomas"
-              class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 focus:outline-none focus:border-softblue-500 text-sm" />
-          </div>
-          <div>
-            <label for="guest-message" class="block text-xs font-semibold uppercase tracking-wider text-sand-600 mb-1.5">Votre petit mot</label>
-            <textarea id="guest-message" rows="3" required placeholder="Félicitations à tous les deux ! Hâte de rencontrer ce bébé en 2027..."
-              class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 focus:outline-none focus:border-softblue-500 text-sm resize-none"></textarea>
-          </div>
-          <button type="submit" class="cursor-pointer w-full bg-softblue-600 hover:bg-softblue-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors shadow-sm">
-            Publier mon message ✨
-          </button>
-        </form>
-
-        <div id="guestbook-list" class="md:col-span-3 space-y-3.5 max-h-[380px] overflow-y-auto pr-1"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
   <footer class="bg-cream-50 py-10 px-4 sm:px-6 text-center">
     <div class="max-w-3xl mx-auto space-y-4">
@@ -263,14 +224,9 @@
 
       <div class="space-y-3.5 mb-5">
         <div>
-          <label for="chooser-name" class="block text-xs font-semibold text-sand-700 mb-1">Votre prénom / famille :</label>
+          <label for="chooser-name" class="block text-xs font-semibold text-sand-700 mb-1">Votre prénom / famille (pour éviter les doublons) :</label>
           <input type="text" id="chooser-name" placeholder="Ex : Tata Sarah, Papi, Julie..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
-        </div>
-        <div>
-          <label for="chooser-note" class="block text-xs font-semibold text-sand-700 mb-1">Petit mot personnel pour Cannelle & Matthis (facultatif, seulement visible par les parents) :</label>
-          <textarea id="chooser-note" rows="2" placeholder="Ex : Je vous le commande en ligne et je vous l'apporte !"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-softblue-500 resize-none"></textarea>
         </div>
       </div>
 
@@ -373,7 +329,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, getDocs
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
@@ -689,12 +645,10 @@
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app);
     const itemsCol = collection(db, "items");
-    const messagesCol = collection(db, "messages");
 
     let activeCategory = 'all';
     let selectedItemId = null;
     let items = [];
-    let messages = [];
     let parentsUnlocked = false;
 
     function isValidHttpUrl(url) {
@@ -725,8 +679,7 @@
           await setDoc(doc(db, "items", item.id), {
             ...item,
             checked: false,
-            checkedBy: "",
-            note: ""
+            checkedBy: ""
           });
         }
       }
@@ -740,11 +693,6 @@
     }, (error) => {
       console.error(error);
       document.getElementById('sync-status').textContent = '⚠️ Synchronisation en attente';
-    });
-
-    onSnapshot(query(messagesCol, orderBy("createdAt", "desc")), (snapshot) => {
-      messages = snapshot.docs.map(d => d.data());
-      renderGuestbook();
     });
 
     seedItems(false);
@@ -767,17 +715,6 @@
 
     document.getElementById('hero-cagnotte-btn').addEventListener('click', () => {
       window.open(CAGNOTTE_URL, '_blank');
-      const intentionInput = document.getElementById('quick-intention');
-      const intention = intentionInput.value.trim();
-      if (intention) {
-        addDoc(messagesCol, {
-          name: 'Participation cagnotte',
-          message: intention,
-          dateLabel: new Date().toLocaleDateString('fr-FR'),
-          createdAt: serverTimestamp()
-        });
-        intentionInput.value = '';
-      }
     });
 
     function renderFilters() {
@@ -889,11 +826,6 @@
           <p class="text-sand-800 mt-0.5">
             <span class="font-semibold text-sand-600">Offert par :</span> ${escapeHtml(item.checkedBy || 'Anonyme')}
           </p>
-          ${item.note ? `
-            <p class="italic text-sand-500 mt-1 bg-softblue-50/60 p-1.5 rounded-lg border border-softblue-100">
-              « ${escapeHtml(item.note)} »
-            </p>
-          ` : ''}
         </div>
       `).join('');
     }
@@ -924,7 +856,6 @@
       }
 
       document.getElementById('chooser-name').value = '';
-      document.getElementById('chooser-note').value = '';
 
       const modal = document.getElementById('choose-modal');
       modal.classList.remove('hidden');
@@ -944,12 +875,10 @@
       if (!item) return null;
 
       const name = document.getElementById('chooser-name').value.trim();
-      const note = document.getElementById('chooser-note').value.trim();
 
       await updateDoc(doc(db, "items", item.id), {
         checked: true,
-        checkedBy: name,
-        note: note
+        checkedBy: name
       });
 
       closeChooseModal();
@@ -973,8 +902,7 @@
       if (!item) return;
       await updateDoc(doc(db, "items", item.id), {
         checked: false,
-        checkedBy: "",
-        note: ""
+        checkedBy: ""
       });
       showToast(`"${item.title}" est de nouveau disponible.`, '↺');
     }
@@ -1047,8 +975,7 @@
         shops: '',
         links,
         checked: false,
-        checkedBy: '',
-        note: ''
+        checkedBy: ''
       });
 
       document.getElementById('new-item-title').value = '';
@@ -1060,7 +987,7 @@
     document.getElementById('reset-checks-btn').addEventListener('click', async () => {
       for (const item of items) {
         if (item.checked) {
-          await updateDoc(doc(db, "items", item.id), { checked: false, checkedBy: '', note: '' });
+          await updateDoc(doc(db, "items", item.id), { checked: false, checkedBy: '' });
         }
       }
       parentsModal.classList.add('hidden');
@@ -1073,47 +1000,6 @@
       parentsModal.classList.add('hidden');
       parentsModal.classList.remove('flex');
       showToast('La liste d’origine a bien été rechargée !', '✨');
-    });
-
-    function renderGuestbook() {
-      const list = document.getElementById('guestbook-list');
-      if (messages.length === 0) {
-        list.innerHTML = `
-          <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
-            <p class="text-xs sm:text-sm text-sand-600">Soyez les premiers à laisser un petit mot à Cannelle & Matthis ! 🩵</p>
-          </div>
-        `;
-        return;
-      }
-      list.innerHTML = messages.map(msg => `
-        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-serif font-bold text-sand-800 text-sm">${escapeHtml(msg.name)}</span>
-            <span class="text-[11px] text-sand-400">${escapeHtml(msg.dateLabel || '')}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-sand-600 leading-relaxed">${escapeHtml(msg.message)}</p>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('guestbook-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('guest-name');
-      const msgInput = document.getElementById('guest-message');
-      const name = nameInput.value.trim();
-      const message = msgInput.value.trim();
-      if (!name || !message) return;
-
-      await addDoc(messagesCol, {
-        name,
-        message,
-        dateLabel: new Date().toLocaleDateString('fr-FR'),
-        createdAt: serverTimestamp()
-      });
-
-      nameInput.value = '';
-      msgInput.value = '';
-      showToast('Merci pour votre gentil petit mot !', '💌');
     });
 
     document.getElementById('copy-link-btn').addEventListener('click', () => {
