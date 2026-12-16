@@ -80,7 +80,7 @@
         </p>
         <p>
           Chacun est bien sûr totalement libre de participer comme il le souhaite ou de choisir ce qui lui fait plaisir.
-          Nous vous avons mis toutes les références pour que ce soit plus simple pour vous.
+          Nous vous avons mis toutes les références pour que ce soit plus simple pour vous, mais si vous tombez sur d’autres articles similaires qui vous plaisent plus, il n’y a aucun problème !
         </p>
       </div>
 
@@ -224,7 +224,7 @@
 
       <div class="space-y-3.5 mb-5">
         <div>
-          <label for="chooser-name" class="block text-xs font-semibold text-sand-700 mb-1">Votre prénom / famille (pour éviter les doublons) :</label>
+          <label for="chooser-name" class="block text-xs font-semibold text-sand-700 mb-1">Votre prénom / famille (visible uniquement par Cannelle & Matthis) :</label>
           <input type="text" id="chooser-name" placeholder="Ex : Tata Sarah, Papi, Julie..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
         </div>
@@ -266,7 +266,7 @@
 
   <!-- Modal : Mode Parents -->
   <div id="parents-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sand-800/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-cream-200 relative max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-cream-200 relative max-h-[90vh] overflow-y-auto">
       <button type="button" id="close-parents-btn" aria-label="Fermer" class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-sand-600 font-bold">✕</button>
 
       <div class="mb-5">
@@ -280,16 +280,21 @@
           <h4 class="font-serif font-bold text-base text-softblue-700 mb-3 flex items-center gap-1.5">
             <span>🎁 Articles réservés par vos proches</span>
           </h4>
-          <div id="parents-reserved-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+          <div id="parents-reserved-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
             <p class="text-xs text-softblue-600 italic">Aucun article n'a encore été réservé.</p>
           </div>
         </div>
 
-        <!-- Section 1 : Ajouter -->
-        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
-          <h4 class="font-semibold text-sm text-sand-800">1. Ajouter une idée à la liste</h4>
+        <!-- Section 1 : Ajouter ou Modifier une idée -->
+        <div id="parents-form-box" class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="parents-form-title" class="font-semibold text-sm text-sand-800">1. Ajouter une idée à la liste</h4>
+            <button type="button" id="cancel-edit-btn" class="hidden cursor-pointer text-xs font-semibold text-sand-600 hover:text-sand-800 underline">
+              Annuler la modification
+            </button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input type="text" id="new-item-title" placeholder="Ex : Transat bébé"
+            <input type="text" id="new-item-title" placeholder="Titre de l'idée (Ex : Transat bébé)"
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
             <select id="new-item-category" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-softblue-500">
               <option value="promenade">🚼 Promenade, Sorties & Voiture</option>
@@ -300,7 +305,9 @@
               <option value="vetements">👕 Vêtements & Langes</option>
             </select>
           </div>
-          <input type="text" id="new-item-desc" placeholder="Petite description & enseignes"
+          <input type="text" id="new-item-desc" placeholder="Petite description"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
+          <input type="text" id="new-item-shops" placeholder="Enseignes suggérées (Ex : IKEA / Amazon / Kiabi)"
             class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
           <input type="url" id="new-item-link" placeholder="Lien produit / inspiration (ex : https://...)"
             class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:border-softblue-500" />
@@ -309,9 +316,18 @@
           </button>
         </div>
 
-        <!-- Section 2 : Actions -->
+        <!-- Section 2 : Modifier / Supprimer une idée existante -->
         <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
-          <h4 class="font-semibold text-sm text-sand-800">2. Actions sur la liste</h4>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-semibold text-sm text-sand-800">2. Modifier ou supprimer une idée existante</h4>
+            <span id="parents-items-count" class="text-xs text-sand-600"></span>
+          </div>
+          <div id="parents-manage-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Section 3 : Actions globales -->
+        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
+          <h4 class="font-semibold text-sm text-sand-800">3. Actions globales sur la liste</h4>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="button" id="reset-checks-btn" class="cursor-pointer px-3.5 py-2 rounded-xl bg-white border border-cream-200 hover:bg-cream-100 text-sand-700 text-xs font-semibold transition-colors">
               Décocher tous les articles
@@ -336,681 +352,3 @@
       apiKey: "AIzaSyCHtTOdMZYx5psweOvNStwZBzrSwk8kwm0",
       authDomain: "bebe-2027-314cf.firebaseapp.com",
       projectId: "bebe-2027-314cf",
-      storageBucket: "bebe-2027-314cf.firebasestorage.app",
-      messagingSenderId: "211500620953",
-      appId: "1:211500620953:web:ac25d9e572faac0559ec08"
-    };
-
-    const CAGNOTTE_URL = "https://www.onparticipe.fr/c/iR4CvsFx";
-    const PARENTS_PIN = "2027";
-
-    const CATEGORIES = [
-      { id: 'all', label: 'Tout voir', icon: '✨' },
-      { id: 'promenade', label: 'Promenade, Sorties & Voiture', icon: '🚼' },
-      { id: 'chambre', label: 'Chambre & Sommeil', icon: '🛏️' },
-      { id: 'bain', label: 'Bain & Soin', icon: '🛁' },
-      { id: 'repas', label: 'Repas & Allaitement', icon: '🍼' },
-      { id: 'eveil', label: 'Éveil & Jeux', icon: '🧸' },
-      { id: 'vetements', label: 'Vêtements & Langes', icon: '👕' },
-    ];
-
-    const DEFAULT_ITEMS = [
-      // Promenade, Sorties & Voiture
-      {
-        id: 'poussette-trio-isofix', order: 1, category: 'promenade', icon: '🚼',
-        title: 'Poussette trio & système siège auto évolutif Isofix',
-        desc: 'Poussette (avec nacelle ou compatible cosy) + base Isofix pivotante, cosy naissance et siège auto 2e âge compatible.',
-        shops: 'Kiabi (Bebelissimo)',
-        links: [
-          { label: 'Voir le modèle sur Kiabi', url: 'https://www.kiabi.com/bebelissimo-poussette-combinee-trio-3-en-1-siege-auto-0-iris-base-isofix-beige_P2933990C2933991' }
-        ]
-      },
-      {
-        id: 'porte-bebe-physio', order: 2, category: 'promenade', icon: '🤍',
-        title: '1 Porte-bébé physiologique',
-        desc: 'Pour garder bébé tout contre nous en balade ou à la maison.',
-        shops: 'Vinted / Leboncoin / Love Radius / Allobébé / Aubert',
-        links: [
-          { label: 'Voir le modèle repéré', url: 'https://share.google/gsMYPiZ6Ga92DFw9N' }
-        ]
-      },
-      {
-        id: 'sac-a-langer', order: 3, category: 'promenade', icon: '🎒',
-        title: 'Sac à langer complet et compartimenté',
-        desc: 'Sac à dos à langer Cherry rayé, pratique et bien compartimenté pour toutes les sorties.',
-        shops: 'Nature & Découvertes',
-        links: [
-          { label: 'Voir sur Nature & Découvertes', url: 'https://www.natureetdecouvertes.com/puericulture/promenade-sortie/sac-a-langer-pochettes/sac-a-dos-a-langer-cherry-raye-93478190' }
-        ]
-      },
-      {
-        id: 'miroir-voiture', order: 4, category: 'promenade', icon: '🚗',
-        title: 'Miroir de surveillance arrière pour la voiture',
-        desc: 'Pour garder un œil sur bébé installé dos à la route pendant les trajets.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://amzn.eu/d/0ccghHgS' }
-        ]
-      },
-
-      // Chambre & Sommeil
-      {
-        id: 'lit-barreaux', order: 5, category: 'chambre', icon: '🛏️',
-        title: 'Lit à barreaux (mobilier de chambre)',
-        desc: 'Lit bébé aux lignes douces et épurées.',
-        shops: 'IKEA',
-        links: [
-          { label: 'Voir sur IKEA', url: 'https://share.google/h6RGTevXN9JTH2O73' }
-        ]
-      },
-      {
-        id: 'matelas-bebe', order: 6, category: 'chambre', icon: '☁️',
-        title: 'Matelas bébé Confort XXL (60×120×15 cm)',
-        desc: 'Matelas épais et confortable adapté au lit à barreaux.',
-        shops: 'E.Leclerc',
-        links: [
-          { label: 'Voir sur E.Leclerc', url: 'https://www.e.leclerc/fp/matelas-confort-xxl-60x120x15-cm-3275054544009' }
-        ]
-      },
-      {
-        id: 'desserte-roulettes', order: 7, category: 'chambre', icon: '🛒',
-        title: 'Desserte à roulettes',
-        desc: 'Pratique pour garder couches, cotons et petits soins à portée de main.',
-        shops: 'GiFi',
-        links: [
-          { label: 'Voir sur GiFi', url: 'https://share.google/hLe27OeCA16xdNAQY' }
-        ]
-      },
-      {
-        id: 'draps-aleses', order: 8, category: 'chambre', icon: '🧺',
-        title: 'Draps-housses (×3) et alèses imperméables (×2)',
-        desc: 'Dans des teintes douces (blanc, écru, beige, bleu doux) pour protéger le matelas.',
-        shops: 'Action / Kiabi / Carrefour / Leclerc',
-        links: [
-          { label: 'Référence 1', url: 'https://share.google/KLSiqycydP9Ucz2XP' },
-          { label: 'Référence 2', url: 'https://share.google/dSFc27b7C1TPY5aUY' },
-          { label: 'Référence 3', url: 'https://share.google/pN0swGQ1KxTv68JmR' },
-          { label: 'Référence 4', url: 'https://share.google/TxLT9B5MbJiCvqZx5' }
-        ]
-      },
-      {
-        id: 'babyphone', order: 9, category: 'chambre', icon: '📡',
-        title: 'Babyphone vidéo ou moniteur de sommeil',
-        desc: 'Pour veiller sereinement sur bébé pendant les siestes et la nuit.',
-        shops: 'Conforama',
-        links: [
-          { label: 'Voir sur Conforama', url: 'https://share.google/Q7rw27iqemqaCJ4hh' }
-        ]
-      },
-      {
-        id: 'mobile-musical', order: 10, category: 'chambre', icon: '🎶',
-        title: 'Mobile musical bébé',
-        desc: 'Pour apaiser et émerveiller bébé au moment du coucher.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://share.google/tpG10x6Yk1d2onj50' }
-        ]
-      },
-      {
-        id: 'veilleuse-nomade', order: 11, category: 'chambre', icon: '✨',
-        title: '1 Veilleuse nomade / bruit blanc',
-        desc: 'Lumière douce et sons apaisants pour accompagner l’endormissement.',
-        shops: 'Centrakor',
-        links: [
-          { label: 'Voir sur Centrakor', url: 'https://share.google/R1JC4lOIELrti55CD' }
-        ]
-      },
-      {
-        id: 'thermometre-chambre', order: 12, category: 'chambre', icon: '🌡️',
-        title: 'Thermomètre / hygromètre de chambre',
-        desc: 'Pour surveiller la température et le taux d’humidité de la chambre.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://share.google/KoGOB85jCabwyO6jc' }
-        ]
-      },
-
-      // Bain & Soin
-      {
-        id: 'table-langer-baignoire', order: 13, category: 'bain', icon: '🛁',
-        title: 'Table à langer avec baignoire coulissante',
-        desc: 'Pratique à hauteur confortable avec baignoire intégrée.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://amzn.eu/d/03HJehSr' }
-        ]
-      },
-      {
-        id: 'matelas-langer', order: 14, category: 'bain', icon: '🧼',
-        title: 'Matelas à langer',
-        desc: 'Confortable avec rebords sécurisés pour les soins et le change.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://amzn.eu/d/01ufsUvQ' }
-        ]
-      },
-      {
-        id: 'trousse-soin', order: 15, category: 'bain', icon: '🩺',
-        title: 'Trousse de soin complète',
-        desc: 'Ciseaux/lime, brosse douce, mouche-bébé, thermomètre et essentiels.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://share.google/uINCCgYArmRV2La7Z' }
-        ]
-      },
-
-      // Repas & Allaitement
-      {
-        id: 'coussin-allaitement', order: 16, category: 'repas', icon: '🤱',
-        title: 'Coussin d’allaitement',
-        desc: 'Confortable dès la grossesse puis pour nourrir et installer bébé.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://share.google/Yoi1oWr3uXMNG2WFn' }
-        ]
-      },
-      {
-        id: 'tetines-sucettes', order: 17, category: 'repas', icon: '🍼',
-        title: '4 tétines/sucettes 0–2 mois & 4 tétines/sucettes 2–4 mois',
-        desc: 'Lot de sucettes physiologiques adaptées aux premiers mois.',
-        shops: 'Référence repérée',
-        links: [
-          { label: 'Voir le modèle', url: 'https://share.google/wWMBqaeUZRPOuRQmr' }
-        ]
-      },
-      {
-        id: 'chaise-haute', order: 18, category: 'repas', icon: '🪑',
-        title: 'Chaise haute évolutive',
-        desc: 'Pour partager les repas à table dès le début de la diversification.',
-        shops: 'IKEA',
-        links: [
-          { label: 'Voir sur IKEA', url: 'https://share.google/YSGknrhGWn4v2njc2' }
-        ]
-      },
-
-      // Éveil & Jeux
-      {
-        id: 'tapis-eveil', order: 19, category: 'eveil', icon: '🌿',
-        title: 'Tapis d’éveil épais et évolutif',
-        desc: 'Un espace doux et moelleux au sol pour ses premières découvertes.',
-        shops: 'IKEA',
-        links: [
-          { label: 'Voir sur IKEA', url: 'https://share.google/HOXDRBxbv3QjPlEey' }
-        ]
-      },
-      {
-        id: 'hochets-livres', order: 20, category: 'eveil', icon: '🧸',
-        title: 'Hochets, livres en tissu ou contrastés',
-        desc: 'Petits jouets d’éveil doux dans des tons naturels.',
-        shops: 'Action / Zeeman / Stokomani / Kiabi / Carrefour / IKEA / King Jouet',
-        links: []
-      },
-      {
-        id: 'arche-jeux', order: 21, category: 'eveil', icon: '🎠',
-        title: 'Arche de jeux (poussette, cosy ou transat)',
-        desc: 'Pour amuser bébé en promenade ou dans son transat.',
-        shops: 'Amazon',
-        links: [
-          { label: 'Voir sur Amazon', url: 'https://share.google/5xR8Ri6IOOjUUGg6t' }
-        ]
-      },
-
-      // Vêtements & Langes
-      {
-        id: 'turbulettes-ete', order: 22, category: 'vetements', icon: '☁️',
-        title: '2 turbulettes / gigoteuses d’été légères (0–6 mois)',
-        desc: 'En coton léger, teintes douces (blanc, écru, beige, camel, bleu doux).',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Orchestra / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'bodies-ml-1m', order: 23, category: 'vetements', icon: '👕',
-        title: 'Taille 1 mois : 6 bodies manches longues',
-        desc: 'Ouverture croisée pratique pour les premiers jours.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'bodies-mc-1m', order: 24, category: 'vetements', icon: '👕',
-        title: 'Taille 1 mois : 6 bodies manches courtes',
-        desc: 'En coton doux, coloris naturels ou bleu doux.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'pyjamas-1m', order: 25, category: 'vetements', icon: '🌙',
-        title: 'Taille 1 mois : 6 pyjamas légers en coton',
-        desc: 'Pyjamas confortables en coton léger.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
-        links: []
-      },
-      {
-        id: 'gilets-chaussettes-1m', order: 26, category: 'vetements', icon: '🧦',
-        title: 'Taille 1 mois : 3 gilets fins en coton & 6 paires de chaussettes fines',
-        desc: 'Petits gilets légers et chaussettes douces assorties.',
-        shops: 'Zeeman / Action / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Primark',
-        links: []
-      },
-      {
-        id: 'bodies-3m', order: 27, category: 'vetements', icon: '👕',
-        title: 'Taille 3 mois : 8 bodies manches courtes & 3 bodies débardeurs',
-        desc: 'Idéal pour la belle saison en coton respirant.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'pyjamas-3m', order: 28, category: 'vetements', icon: '🌙',
-        title: 'Taille 3 mois : 6 pyjamas légers en coton',
-        desc: 'Pyjamas légers en coton doux.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
-        links: []
-      },
-      {
-        id: 'tenues-gilets-3m', order: 29, category: 'vetements', icon: '☀️',
-        title: 'Taille 3 mois : 4 tenues d’été & 2 gilets fins en coton',
-        desc: 'Barboteuses ou ensembles shorts/t-shirts avec petits gilets fins.',
-        shops: 'Action / Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Orchestra',
-        links: []
-      },
-      {
-        id: 'capes-bain', order: 30, category: 'vetements', icon: '🧖',
-        title: 'Langes & Bain : 3 capes de bain',
-        desc: 'Capes de bain douces et absorbantes.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / H&M / Orchestra / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'langes-coton-hydrophiles', order: 31, category: 'vetements', icon: '🧣',
-        title: 'Langes & Bain : 10 langes classiques en coton & 4 grands langes hydrophiles',
-        desc: 'Indispensables au quotidien, en blanc, écru, beige, camel ou bleu doux.',
-        shops: 'Action / Zeeman / Kiabi / Gémo / La Halle / H&M / Primark / Grandes surfaces',
-        links: []
-      },
-      {
-        id: 'bavoirs-1er-age', order: 32, category: 'vetements', icon: '👶',
-        title: 'Langes & Bain : 10 bavoirs en tissu 1er âge',
-        desc: 'Bavoirs souples et absorbants pour les premiers mois.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
-        links: []
-      },
-      {
-        id: 'chapeaux-soleil', order: 33, category: 'vetements', icon: '👒',
-        title: 'Accessoires Été : 2 chapeaux de soleil / bobs (1 en 1–3 mois, 1 en 3–6 mois)',
-        desc: 'Pour protéger bébé du soleil lors des promenades estivales.',
-        shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Primark',
-        links: []
-      }
-    ];
-
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getFirestore(app);
-    const itemsCol = collection(db, "items");
-
-    let activeCategory = 'all';
-    let selectedItemId = null;
-    let items = [];
-    let parentsUnlocked = false;
-
-    function isValidHttpUrl(url) {
-      if (!url || typeof url !== 'string') return false;
-      const trimmed = url.trim();
-      return trimmed.startsWith('https://') || trimmed.startsWith('http://');
-    }
-
-    function getItemLinks(item) {
-      if (Array.isArray(item.links) && item.links.length > 0) {
-        return item.links.filter(l => l && isValidHttpUrl(l.url));
-      }
-      if (isValidHttpUrl(item.link)) {
-        return [{ label: 'Voir la référence', url: item.link.trim() }];
-      }
-      return [];
-    }
-
-    async function seedItems(forceReset = false) {
-      const snap = await getDocs(itemsCol);
-      if (forceReset) {
-        for (const d of snap.docs) {
-          await deleteDoc(doc(db, "items", d.id));
-        }
-      }
-      if (snap.empty || forceReset) {
-        for (const item of DEFAULT_ITEMS) {
-          await setDoc(doc(db, "items", item.id), {
-            ...item,
-            checked: false,
-            checkedBy: ""
-          });
-        }
-      }
-    }
-
-    onSnapshot(query(itemsCol, orderBy("order", "asc")), (snapshot) => {
-      items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      document.getElementById('sync-status').textContent = '✓ Liste synchronisée en direct';
-      renderItems();
-      renderParentsReserved();
-    }, (error) => {
-      console.error(error);
-      document.getElementById('sync-status').textContent = '⚠️ Synchronisation en attente';
-    });
-
-    seedItems(false);
-
-    let toastTimeout;
-    function showToast(text, icon = '✨') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = text;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3600);
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str || '';
-      return div.innerHTML;
-    }
-
-    document.getElementById('hero-cagnotte-btn').addEventListener('click', () => {
-      window.open(CAGNOTTE_URL, '_blank');
-    });
-
-    function renderFilters() {
-      const container = document.getElementById('category-filters');
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button type="button" data-cat="${cat.id}"
-          class="cursor-pointer cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
-            activeCategory === cat.id
-              ? 'bg-sand-800 text-cream-50 shadow-sm'
-              : 'bg-white text-sand-600 hover:bg-cream-100 border border-cream-200'
-          }">
-          <span>${cat.icon}</span>
-          <span>${cat.label}</span>
-        </button>
-      `).join('');
-
-      container.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderItems();
-        });
-      });
-    }
-
-    function renderItems() {
-      const grid = document.getElementById('items-grid');
-      const filtered = activeCategory === 'all' ? items : items.filter(i => i.category === activeCategory);
-
-      const checkedCount = items.filter(i => i.checked).length;
-      document.getElementById('stat-available').textContent = items.length - checkedCount;
-      document.getElementById('stat-reserved').textContent = checkedCount;
-
-      grid.innerHTML = filtered.map(item => {
-        const itemLinks = getItemLinks(item);
-        return `
-          <article class="bg-white rounded-3xl p-5 sm:p-6 border ${item.checked ? 'border-softblue-200 bg-softblue-50/40' : 'border-cream-200'} shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-3.5">
-                <div class="w-11 h-11 rounded-2xl ${item.checked ? 'bg-softblue-100' : 'bg-cream-100'} flex items-center justify-center text-2xl shrink-0">
-                  ${item.icon}
-                </div>
-                <div>
-                  ${item.checked
-                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-softblue-100 text-softblue-700 text-xs font-bold">✓ Déjà choisi</span>`
-                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream-100 text-sand-600 text-xs font-medium">Disponible</span>`
-                  }
-                </div>
-              </div>
-
-              <h3 class="font-serif text-lg font-bold leading-snug mb-1.5 ${item.checked ? 'text-sand-600 line-through decoration-softblue-500/60' : 'text-sand-800'}">
-                ${escapeHtml(item.title)}
-              </h3>
-              <p class="text-xs sm:text-sm text-sand-600 leading-relaxed mb-3">${escapeHtml(item.desc)}</p>
-
-              ${item.shops ? `
-                <p class="text-[11px] font-medium text-softblue-700 bg-softblue-50 border border-softblue-100 rounded-xl px-2.5 py-1.5 mb-3">
-                  🛍️ ${escapeHtml(item.shops)}
-                </p>
-              ` : ''}
-
-              ${itemLinks.length > 0 ? `
-                <div class="mb-4 flex flex-wrap gap-2">
-                  ${itemLinks.map(l => `
-                    <a href="${escapeHtml(l.url.trim())}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-xs font-semibold text-camel-600 hover:text-camel-500 bg-camel-50 hover:bg-camel-100/70 border border-camel-100 px-2.5 py-1 rounded-lg transition-colors">
-                      <span>🔗 ${escapeHtml(l.label || 'Voir la référence')}</span>
-                      <span>↗</span>
-                    </a>
-                  `).join('')}
-                </div>
-              ` : ''}
-            </div>
-
-            ${item.checked
-              ? `<button type="button" data-uncheck="${item.id}" class="cursor-pointer uncheck-btn w-full py-2.5 px-4 rounded-2xl text-xs font-semibold bg-white border border-softblue-200 text-softblue-700 hover:bg-softblue-50 transition-colors">
-                  ✓ Déjà coché (cliquer pour annuler)
-                </button>`
-              : `<button type="button" data-choose="${item.id}" class="cursor-pointer choose-btn w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-camel-50 hover:bg-camel-500 text-camel-600 hover:text-white border border-camel-100 transition-all flex items-center justify-center gap-2">
-                  <span>🎁</span>
-                  <span>Choisir / Cocher cet article</span>
-                </button>`
-            }
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.choose-btn').forEach(btn => {
-        btn.addEventListener('click', () => openChooseModal(btn.dataset.choose));
-      });
-      grid.querySelectorAll('.uncheck-btn').forEach(btn => {
-        btn.addEventListener('click', () => uncheckItem(btn.dataset.uncheck));
-      });
-    }
-
-    function renderParentsReserved() {
-      const reservedList = document.getElementById('parents-reserved-list');
-      if (!reservedList) return;
-
-      const reservedItems = items.filter(i => i.checked);
-      if (reservedItems.length === 0) {
-        reservedList.innerHTML = `<p class="text-xs text-softblue-600 italic">Aucun article n'a encore été réservé.</p>`;
-        return;
-      }
-
-      reservedList.innerHTML = reservedItems.map(item => `
-        <div class="bg-white p-3 rounded-xl border border-softblue-100 text-xs">
-          <p class="font-bold text-softblue-700">${escapeHtml(item.title)}</p>
-          <p class="text-sand-800 mt-0.5">
-            <span class="font-semibold text-sand-600">Offert par :</span> ${escapeHtml(item.checkedBy || 'Anonyme')}
-          </p>
-        </div>
-      `).join('');
-    }
-
-    function openChooseModal(itemId) {
-      selectedItemId = itemId;
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-
-      document.getElementById('modal-item-icon').textContent = item.icon;
-      document.getElementById('modal-item-title').textContent = item.title;
-      document.getElementById('modal-item-desc').textContent = item.desc + (item.shops ? ` (${item.shops})` : '');
-
-      const linksWrap = document.getElementById('modal-item-links-wrap');
-      const itemLinks = getItemLinks(item);
-      if (itemLinks.length > 0) {
-        linksWrap.innerHTML = itemLinks.map(l => `
-          <a href="${escapeHtml(l.url.trim())}" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-softblue-700 bg-softblue-50 hover:bg-softblue-100 border border-softblue-200 px-3 py-1.5 rounded-full transition-colors">
-            <span>🔗 ${escapeHtml(l.label || 'Voir la référence')}</span>
-            <span>↗</span>
-          </a>
-        `).join('');
-        linksWrap.classList.remove('hidden');
-      } else {
-        linksWrap.innerHTML = '';
-        linksWrap.classList.add('hidden');
-      }
-
-      document.getElementById('chooser-name').value = '';
-
-      const modal = document.getElementById('choose-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeChooseModal() {
-      const modal = document.getElementById('choose-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('close-choose-btn').addEventListener('click', closeChooseModal);
-
-    async function markItemChecked() {
-      const item = items.find(i => i.id === selectedItemId);
-      if (!item) return null;
-
-      const name = document.getElementById('chooser-name').value.trim();
-
-      await updateDoc(doc(db, "items", item.id), {
-        checked: true,
-        checkedBy: name
-      });
-
-      closeChooseModal();
-      return item;
-    }
-
-    document.getElementById('confirm-cagnotte-btn').addEventListener('click', () => {
-      window.open(CAGNOTTE_URL, '_blank');
-      markItemChecked().then(item => {
-        if (item) showToast(`"${item.title}" coché pour tout le monde !`, '💛');
-      });
-    });
-
-    document.getElementById('confirm-only-btn').addEventListener('click', async () => {
-      const item = await markItemChecked();
-      showToast(`Merci ! "${item ? item.title : 'L’article'}" est bien coché en direct.`, '✅');
-    });
-
-    async function uncheckItem(itemId) {
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-      await updateDoc(doc(db, "items", item.id), {
-        checked: false,
-        checkedBy: ""
-      });
-      showToast(`"${item.title}" est de nouveau disponible.`, '↺');
-    }
-
-    const authModal = document.getElementById('parents-auth-modal');
-    const parentsModal = document.getElementById('parents-modal');
-
-    function openParentsPanel() {
-      parentsModal.classList.remove('hidden');
-      parentsModal.classList.add('flex');
-      renderParentsReserved();
-    }
-
-    document.getElementById('open-parents-btn').addEventListener('click', () => {
-      if (parentsUnlocked) {
-        openParentsPanel();
-        return;
-      }
-      document.getElementById('parents-pin-input').value = '';
-      authModal.classList.remove('hidden');
-      authModal.classList.add('flex');
-      document.getElementById('parents-pin-input').focus();
-    });
-
-    document.getElementById('close-auth-btn').addEventListener('click', () => {
-      authModal.classList.add('hidden');
-      authModal.classList.remove('flex');
-    });
-
-    document.getElementById('parents-auth-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pin = document.getElementById('parents-pin-input').value.trim();
-      if (pin === PARENTS_PIN) {
-        parentsUnlocked = true;
-        authModal.classList.add('hidden');
-        authModal.classList.remove('flex');
-        openParentsPanel();
-        showToast('Bienvenue dans l’espace parents !', '🔓');
-      } else {
-        showToast('Code incorrect, accès réservé aux parents.', '🔒');
-      }
-    });
-
-    document.getElementById('close-parents-btn').addEventListener('click', () => {
-      parentsModal.classList.add('hidden');
-      parentsModal.classList.remove('flex');
-    });
-
-    document.getElementById('add-item-btn').addEventListener('click', async () => {
-      const title = document.getElementById('new-item-title').value.trim();
-      const category = document.getElementById('new-item-category').value;
-      const desc = document.getElementById('new-item-desc').value.trim() || 'Idée ajoutée par Cannelle & Matthis.';
-      const rawLink = document.getElementById('new-item-link').value.trim();
-      const links = isValidHttpUrl(rawLink) ? [{ label: 'Voir la référence', url: rawLink }] : [];
-
-      if (!title) {
-        showToast('Indiquez un nom pour l’article à ajouter.', '⚠️');
-        return;
-      }
-
-      const catObj = CATEGORIES.find(c => c.id === category);
-      const newId = 'custom-' + Date.now();
-      await setDoc(doc(db, "items", newId), {
-        id: newId,
-        order: items.length + 1,
-        category,
-        icon: catObj ? catObj.icon : '🎁',
-        title,
-        desc,
-        shops: '',
-        links,
-        checked: false,
-        checkedBy: ''
-      });
-
-      document.getElementById('new-item-title').value = '';
-      document.getElementById('new-item-desc').value = '';
-      document.getElementById('new-item-link').value = '';
-      showToast(`"${title}" ajouté à la liste partagée !`, '✨');
-    });
-
-    document.getElementById('reset-checks-btn').addEventListener('click', async () => {
-      for (const item of items) {
-        if (item.checked) {
-          await updateDoc(doc(db, "items", item.id), { checked: false, checkedBy: '' });
-        }
-      }
-      parentsModal.classList.add('hidden');
-      parentsModal.classList.remove('flex');
-      showToast('Tous les articles ont été décochés.', '🔄');
-    });
-
-    document.getElementById('reseed-list-btn').addEventListener('click', async () => {
-      await seedItems(true);
-      parentsModal.classList.add('hidden');
-      parentsModal.classList.remove('flex');
-      showToast('La liste d’origine a bien été rechargée !', '✨');
-    });
-
-    document.getElementById('copy-link-btn').addEventListener('click', () => {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          showToast('Lien copié ! Vous pouvez le coller sur WhatsApp.', '📋');
-        });
-      }
-    });
-
-    renderFilters();
-  </script>
-</body>
-</html>
