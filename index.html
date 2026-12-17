@@ -865,4 +865,299 @@
       document.getElementById('cancel-edit-btn').classList.add('hidden');
       document.getElementById('add-item-btn').textContent = '+ Ajouter cet article pour tous';
       document.getElementById('new-item-title').value = '';
-      document.getElementById('new-item-category').
+      document.getElementById('new-item-category').value = 'promenade';
+      document.getElementById('new-item-desc').value = '';
+      document.getElementById('new-item-shops').value = '';
+      document.getElementById('new-item-link').value = '';
+    }
+
+    function startEditingItem(itemId) {
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+
+      editingItemId = itemId;
+      pendingDeleteId = null;
+      document.getElementById('parents-form-title').textContent = '✏️ Modifier une idée existante';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('add-item-btn').textContent = '💾 Enregistrer les modifications';
+
+      document.getElementById('new-item-title').value = item.title || '';
+      document.getElementById('new-item-category').value = item.category || 'promenade';
+      document.getElementById('new-item-desc').value = item.desc || '';
+      document.getElementById('new-item-shops').value = item.shops || '';
+
+      const itemLinks = getItemLinks(item);
+      document.getElementById('new-item-link').value = itemLinks.length > 0 ? itemLinks[0].url : '';
+
+      renderParentsManageList();
+      document.getElementById('parents-form-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('new-item-title').focus();
+    }
+
+    function renderParentsManageList() {
+      const manageList = document.getElementById('parents-manage-list');
+      const countEl = document.getElementById('parents-items-count');
+      if (!manageList) return;
+
+      if (countEl) countEl.textContent = `${items.length} article${items.length > 1 ? 's' : ''}`;
+
+      manageList.innerHTML = items.map(item => {
+        const isConfirmingDelete = pendingDeleteId === item.id;
+        return `
+          <div class="bg-white p-2.5 rounded-xl border border-cream-200 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-semibold text-sand-800 truncate">${item.icon || '🎁'} ${escapeHtml(item.title)}</p>
+              <p class="text-[11px] text-sand-400 truncate">${escapeHtml(item.shops || item.desc || '')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-edit-item="${item.id}" class="cursor-pointer px-2.5 py-1 rounded-lg bg-softblue-50 hover:bg-softblue-100 text-softblue-700 font-semibold transition-colors">
+                ✏️ Modifier
+              </button>
+              ${isConfirmingDelete
+                ? `<button type="button" data-confirm-delete="${item.id}" class="cursor-pointer px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold transition-colors">
+                    Confirmer
+                  </button>`
+                : `<button type="button" data-ask-delete="${item.id}" title="Supprimer" class="cursor-pointer px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold transition-colors">
+                    🗑️
+                  </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      manageList.querySelectorAll('[data-edit-item]').forEach(btn => {
+        btn.addEventListener('click', () => startEditingItem(btn.dataset.editItem));
+      });
+
+      manageList.querySelectorAll('[data-ask-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = btn.dataset.askDelete;
+          renderParentsManageList();
+        });
+      });
+
+      manageList.querySelectorAll('[data-confirm-delete]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = items.find(i => i.id === btn.dataset.confirmDelete);
+          pendingDeleteId = null;
+          if (!item) return;
+          if (editingItemId === item.id) resetParentsForm();
+          await deleteDoc(doc(db, "items", item.id));
+          showToast(`"${item.title}" supprimé de la liste.`, '🗑️');
+        });
+      });
+    }
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetParentsForm);
+
+    function openChooseModal(itemId) {
+      selectedItemId = itemId;
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modal-item-icon').textContent = item.icon || '🎁';
+      document.getElementById('modal-item-title').textContent = item.title;
+      document.getElementById('modal-item-desc').textContent = item.desc + (item.shops ? ` (${item.shops})` : '');
+
+      const linksWrap = document.getElementById('modal-item-links-wrap');
+      const itemLinks = getItemLinks(item);
+      if (itemLinks.length > 0) {
+        linksWrap.innerHTML = itemLinks.map(l => `
+          <a href="${escapeHtml(l.url.trim())}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-softblue-700 bg-softblue-50 hover:bg-softblue-100 border border-softblue-200 px-3 py-1.5 rounded-full transition-colors">
+            <span>🔗 ${escapeHtml(l.label || 'Voir la référence')}</span>
+            <span>↗</span>
+          </a>
+        `).join('');
+        linksWrap.classList.remove('hidden');
+      } else {
+        linksWrap.innerHTML = '';
+        linksWrap.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('choose-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeChooseModal() {
+      const modal = document.getElementById('choose-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-choose-btn').addEventListener('click', closeChooseModal);
+
+    async function markItemChecked() {
+      const item = items.find(i => i.id === selectedItemId);
+      if (!item) return null;
+
+      await updateDoc(doc(db, "items", item.id), {
+        checked: true
+      });
+
+      closeChooseModal();
+      return item;
+    }
+
+    document.getElementById('confirm-cagnotte-btn').addEventListener('click', () => {
+      window.open(CAGNOTTE_URL, '_blank', 'noopener,noreferrer');
+      markItemChecked().then(item => {
+        if (item) showToast(`"${item.title}" coché pour tout le monde !`, '💛');
+      });
+    });
+
+    document.getElementById('confirm-only-btn').addEventListener('click', async () => {
+      const item = await markItemChecked();
+      showToast(`Merci ! "${item ? item.title : 'L’article'}" est bien coché en direct.`, '✅');
+    });
+
+    async function uncheckItem(itemId) {
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+      await updateDoc(doc(db, "items", item.id), {
+        checked: false
+      });
+      showToast(`"${item.title}" est de nouveau disponible.`, '↺');
+    }
+
+    const authModal = document.getElementById('parents-auth-modal');
+    const parentsModal = document.getElementById('parents-modal');
+
+    function openParentsPanel() {
+      pendingDeleteId = null;
+      parentsModal.classList.remove('hidden');
+      parentsModal.classList.add('flex');
+      renderParentsReserved();
+      renderParentsManageList();
+    }
+
+    document.getElementById('open-parents-btn').addEventListener('click', () => {
+      if (parentsUnlocked) {
+        openParentsPanel();
+        return;
+      }
+      document.getElementById('parents-pin-input').value = '';
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      document.getElementById('parents-pin-input').focus();
+    });
+
+    document.getElementById('close-auth-btn').addEventListener('click', () => {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    });
+
+    document.getElementById('parents-auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('parents-pin-input').value.trim();
+      if (pin === PARENTS_PIN) {
+        parentsUnlocked = true;
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+        openParentsPanel();
+        showToast('Bienvenue dans l’espace parents !', '🔓');
+      } else {
+        showToast('Code incorrect, accès réservé aux parents.', '🔒');
+      }
+    });
+
+    document.getElementById('close-parents-btn').addEventListener('click', () => {
+      pendingDeleteId = null;
+      resetParentsForm();
+      parentsModal.classList.add('hidden');
+      parentsModal.classList.remove('flex');
+    });
+
+    document.getElementById('add-item-btn').addEventListener('click', async () => {
+      const title = document.getElementById('new-item-title').value.trim();
+      const category = document.getElementById('new-item-category').value;
+      const desc = document.getElementById('new-item-desc').value.trim();
+      const shops = document.getElementById('new-item-shops').value.trim();
+      const rawLink = document.getElementById('new-item-link').value.trim();
+
+      if (!title) {
+        showToast('Indiquez un nom pour l’article.', '⚠️');
+        return;
+      }
+
+      const catObj = CATEGORIES.find(c => c.id === category);
+      const icon = catObj ? catObj.icon : '🎁';
+
+      if (editingItemId) {
+        const existingItem = items.find(i => i.id === editingItemId);
+        let updatedLinks = existingItem ? getItemLinks(existingItem) : [];
+        if (isValidHttpUrl(rawLink)) {
+          if (updatedLinks.length > 0) {
+            updatedLinks = [{ ...updatedLinks[0], url: rawLink }, ...updatedLinks.slice(1)];
+          } else {
+            updatedLinks = [{ label: 'Voir la référence', url: rawLink }];
+          }
+        } else if (!rawLink) {
+          updatedLinks = [];
+        }
+
+        await updateDoc(doc(db, "items", editingItemId), {
+          title,
+          category,
+          icon,
+          desc,
+          shops,
+          links: updatedLinks
+        });
+
+        resetParentsForm();
+        showToast(`"${title}" mis à jour en direct !`, '✅');
+        return;
+      }
+
+      const links = isValidHttpUrl(rawLink) ? [{ label: 'Voir la référence', url: rawLink }] : [];
+      const newId = 'custom-' + Date.now();
+      await setDoc(doc(db, "items", newId), {
+        id: newId,
+        order: items.length + 1,
+        category,
+        icon,
+        title,
+        desc: desc || 'Idée ajoutée par Cannelle & Matthis.',
+        shops,
+        links,
+        checked: false
+      });
+
+      resetParentsForm();
+      showToast(`"${title}" ajouté à la liste partagée !`, '✨');
+    });
+
+    document.getElementById('reset-checks-btn').addEventListener('click', async () => {
+      for (const item of items) {
+        if (item.checked) {
+          await updateDoc(doc(db, "items", item.id), { checked: false });
+        }
+      }
+      parentsModal.classList.add('hidden');
+      parentsModal.classList.remove('flex');
+      showToast('Tous les articles ont été décochés.', '🔄');
+    });
+
+    document.getElementById('reseed-list-btn').addEventListener('click', async () => {
+      await seedItems(true);
+      resetParentsForm();
+      parentsModal.classList.add('hidden');
+      parentsModal.classList.remove('flex');
+      showToast('La liste d’origine a bien été rechargée !', '✨');
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast('Lien copié ! Vous pouvez le coller sur WhatsApp.', '📋');
+        });
+      }
+    });
+
+    renderFilters();
+  </script>
+</body>
+</html>
