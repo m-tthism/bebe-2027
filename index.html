@@ -216,22 +216,15 @@
 
       <div class="text-center mb-6">
         <div id="modal-item-icon" class="w-14 h-14 rounded-2xl bg-cream-100 flex items-center justify-center text-3xl mx-auto mb-3">🍼</div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-softblue-700 bg-softblue-50 px-2.5 py-1 rounded-full">Choix d’un article</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-softblue-700 bg-softblue-50 px-2.5 py-1 rounded-full">Article de la liste</span>
         <h3 id="modal-item-title" class="font-serif text-xl font-bold text-sand-800 mt-2">Article</h3>
         <p id="modal-item-desc" class="text-xs sm:text-sm text-sand-600 mt-1"></p>
         <div id="modal-item-links-wrap" class="hidden mt-3 flex flex-wrap items-center justify-center gap-2"></div>
       </div>
 
-      <div class="space-y-2.5">
-        <button type="button" id="confirm-cagnotte-btn"
-          class="cursor-pointer w-full bg-camel-500 hover:bg-camel-600 text-white font-semibold py-3.5 px-4 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
-          <span>💛</span>
-          <span>Cocher l’article & participer sur OnParticipe</span>
-        </button>
-        <button type="button" id="confirm-only-btn" class="cursor-pointer w-full bg-softblue-600 hover:bg-softblue-700 text-white font-semibold py-3 px-4 rounded-2xl transition-colors text-xs sm:text-sm">
-          ✓ Juste cocher l’article (je l’achète de mon côté)
-        </button>
-      </div>
+      <button type="button" id="confirm-only-btn" class="cursor-pointer w-full bg-softblue-600 hover:bg-softblue-700 text-white font-semibold py-3.5 px-4 rounded-2xl shadow-sm transition-colors text-sm">
+        ✓ J’achète
+      </button>
     </div>
   </div>
 
@@ -983,13 +976,6 @@
       closeChooseModal();
       return item;
     }
-
-    document.getElementById('confirm-cagnotte-btn').addEventListener('click', () => {
-      window.open(CAGNOTTE_URL, '_blank', 'noopener,noreferrer');
-      markItemChecked().then(item => {
-        if (item) showToast(`"${item.title}" coché pour tout le monde !`, '💛');
-      });
-    });
 
     document.getElementById('confirm-only-btn').addEventListener('click', async () => {
       const item = await markItemChecked();
