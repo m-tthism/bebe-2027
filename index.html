@@ -365,15 +365,24 @@
     const DEFAULT_ITEMS = [
       {
         id: 'poussette-trio-isofix', order: 1, category: 'promenade', icon: '🚼',
-        title: 'Poussette trio & système siège auto évolutif Isofix',
-        desc: 'Poussette (avec nacelle ou compatible cosy) + base Isofix pivotante, cosy naissance et siège auto 2e âge compatible.',
-        shops: 'Kiabi (Bebelissimo)',
+        title: 'Poussette trio Balios 3 S Lux + Cloud G3 + Nacelle S Lux',
+        desc: 'Trio complet coloris Gold Moon Black (poussette, nacelle et cosy).',
+        shops: 'Bébé 9',
         links: [
-          { label: 'Voir le modèle sur Kiabi', url: 'https://www.kiabi.com/bebelissimo-poussette-combinee-trio-3-en-1-siege-auto-0-iris-base-isofix-beige_P2933990C2933991' }
+          { label: 'Voir le trio sur Bébé 9', url: 'https://www.bebe9.com/trio-balios-3-s-lux-cloud-g3-nacelle-s-lux-gold-moon-black.html' }
         ]
       },
       {
-        id: 'porte-bebe-physio', order: 2, category: 'promenade', icon: '🤍',
+        id: 'base-isofix-g3', order: 2, category: 'promenade', icon: '🚗',
+        title: 'Base Isofix pivotante G3',
+        desc: 'Base Isofix compatible avec le siège auto du trio, disponible à part.',
+        shops: 'Bébé 9',
+        links: [
+          { label: 'Voir la base sur Bébé 9', url: 'https://www.bebe9.com/base-isofix-pivotante-g3.html' }
+        ]
+      },
+      {
+        id: 'porte-bebe-physio', order: 3, category: 'promenade', icon: '🤍',
         title: '1 Porte-bébé physiologique',
         desc: 'Pour garder bébé tout contre nous en balade ou à la maison.',
         shops: 'Vinted / Leboncoin / Love Radius / Allobébé / Aubert',
@@ -382,7 +391,7 @@
         ]
       },
       {
-        id: 'sac-a-langer', order: 3, category: 'promenade', icon: '🎒',
+        id: 'sac-a-langer', order: 4, category: 'promenade', icon: '🎒',
         title: 'Sac à langer complet et compartimenté',
         desc: 'Sac à dos à langer Cherry rayé, pratique et bien compartimenté pour toutes les sorties.',
         shops: 'Nature & Découvertes',
@@ -391,7 +400,7 @@
         ]
       },
       {
-        id: 'miroir-voiture', order: 4, category: 'promenade', icon: '🚗',
+        id: 'miroir-voiture', order: 5, category: 'promenade', icon: '🚗',
         title: 'Miroir de surveillance arrière pour la voiture',
         desc: 'Pour garder un œil sur bébé installé dos à la route pendant les trajets.',
         shops: 'Amazon',
@@ -400,7 +409,7 @@
         ]
       },
       {
-        id: 'lit-barreaux', order: 5, category: 'chambre', icon: '🛏️',
+        id: 'lit-barreaux', order: 6, category: 'chambre', icon: '🛏️',
         title: 'Lit à barreaux (mobilier de chambre)',
         desc: 'Lit bébé aux lignes douces et épurées.',
         shops: 'IKEA',
@@ -409,7 +418,7 @@
         ]
       },
       {
-        id: 'matelas-bebe', order: 6, category: 'chambre', icon: '☁️',
+        id: 'matelas-bebe', order: 7, category: 'chambre', icon: '☁️',
         title: 'Matelas bébé Confort XXL (60×120×15 cm)',
         desc: 'Matelas épais et confortable adapté au lit à barreaux.',
         shops: 'E.Leclerc',
@@ -418,7 +427,7 @@
         ]
       },
       {
-        id: 'desserte-roulettes', order: 7, category: 'chambre', icon: '🛒',
+        id: 'desserte-roulettes', order: 8, category: 'chambre', icon: '🛒',
         title: 'Desserte à roulettes',
         desc: 'Pratique pour garder couches, cotons et petits soins à portée de main.',
         shops: 'GiFi',
@@ -427,7 +436,7 @@
         ]
       },
       {
-        id: 'draps-aleses', order: 8, category: 'chambre', icon: '🧺',
+        id: 'draps-aleses', order: 9, category: 'chambre', icon: '🧺',
         title: 'Draps-housses (×3) et alèses imperméables (×2)',
         desc: 'Dans des teintes douces (blanc, écru, beige, bleu doux) pour protéger le matelas.',
         shops: 'Action / Kiabi / Carrefour / Leclerc',
@@ -439,7 +448,7 @@
         ]
       },
       {
-        id: 'babyphone', order: 9, category: 'chambre', icon: '📡',
+        id: 'babyphone', order: 10, category: 'chambre', icon: '📡',
         title: 'Babyphone vidéo ou moniteur de sommeil',
         desc: 'Pour veiller sereinement sur bébé pendant les siestes et la nuit.',
         shops: 'Conforama',
@@ -448,7 +457,7 @@
         ]
       },
       {
-        id: 'mobile-musical', order: 10, category: 'chambre', icon: '🎶',
+        id: 'mobile-musical', order: 11, category: 'chambre', icon: '🎶',
         title: 'Mobile musical bébé',
         desc: 'Pour apaiser et émerveiller bébé au moment du coucher.',
         shops: 'Amazon',
@@ -457,7 +466,7 @@
         ]
       },
       {
-        id: 'veilleuse-nomade', order: 11, category: 'chambre', icon: '✨',
+        id: 'veilleuse-nomade', order: 12, category: 'chambre', icon: '✨',
         title: '1 Veilleuse nomade / bruit blanc',
         desc: 'Lumière douce et sons apaisants pour accompagner l’endormissement.',
         shops: 'Centrakor',
@@ -466,7 +475,7 @@
         ]
       },
       {
-        id: 'thermometre-chambre', order: 12, category: 'chambre', icon: '🌡️',
+        id: 'thermometre-chambre', order: 13, category: 'chambre', icon: '🌡️',
         title: 'Thermomètre / hygromètre de chambre',
         desc: 'Pour surveiller la température et le taux d’humidité de la chambre.',
         shops: 'Amazon',
@@ -475,7 +484,7 @@
         ]
       },
       {
-        id: 'table-langer-baignoire', order: 13, category: 'bain', icon: '🛁',
+        id: 'table-langer-baignoire', order: 14, category: 'bain', icon: '🛁',
         title: 'Table à langer avec baignoire coulissante',
         desc: 'Pratique à hauteur confortable avec baignoire intégrée.',
         shops: 'Amazon',
@@ -484,7 +493,7 @@
         ]
       },
       {
-        id: 'matelas-langer', order: 14, category: 'bain', icon: '🧼',
+        id: 'matelas-langer', order: 15, category: 'bain', icon: '🧼',
         title: 'Matelas à langer',
         desc: 'Confortable avec rebords sécurisés pour les soins et le change.',
         shops: 'Amazon',
@@ -493,7 +502,7 @@
         ]
       },
       {
-        id: 'trousse-soin', order: 15, category: 'bain', icon: '🩺',
+        id: 'trousse-soin', order: 16, category: 'bain', icon: '🩺',
         title: 'Trousse de soin complète',
         desc: 'Ciseaux/lime, brosse douce, mouche-bébé, thermomètre et essentiels.',
         shops: 'Amazon',
@@ -502,7 +511,7 @@
         ]
       },
       {
-        id: 'coussin-allaitement', order: 16, category: 'repas', icon: '🤱',
+        id: 'coussin-allaitement', order: 17, category: 'repas', icon: '🤱',
         title: 'Coussin d’allaitement',
         desc: 'Confortable dès la grossesse puis pour nourrir et installer bébé.',
         shops: 'Amazon',
@@ -511,7 +520,7 @@
         ]
       },
       {
-        id: 'tetines-sucettes', order: 17, category: 'repas', icon: '🍼',
+        id: 'tetines-sucettes', order: 18, category: 'repas', icon: '🍼',
         title: '4 tétines/sucettes 0–2 mois & 4 tétines/sucettes 2–4 mois',
         desc: 'Lot de sucettes physiologiques adaptées aux premiers mois.',
         shops: 'Référence repérée',
@@ -520,7 +529,7 @@
         ]
       },
       {
-        id: 'chaise-haute', order: 18, category: 'repas', icon: '🪑',
+        id: 'chaise-haute', order: 19, category: 'repas', icon: '🪑',
         title: 'Chaise haute évolutive',
         desc: 'Pour partager les repas à table dès le début de la diversification.',
         shops: 'IKEA',
@@ -529,7 +538,7 @@
         ]
       },
       {
-        id: 'tapis-eveil', order: 19, category: 'eveil', icon: '🌿',
+        id: 'tapis-eveil', order: 20, category: 'eveil', icon: '🌿',
         title: 'Tapis d’éveil épais et évolutif',
         desc: 'Un espace doux et moelleux au sol pour ses premières découvertes.',
         shops: 'IKEA',
@@ -538,14 +547,14 @@
         ]
       },
       {
-        id: 'hochets-livres', order: 20, category: 'eveil', icon: '🧸',
+        id: 'hochets-livres', order: 21, category: 'eveil', icon: '🧸',
         title: 'Hochets, livres en tissu ou contrastés',
         desc: 'Petits jouets d’éveil doux dans des tons naturels.',
         shops: 'Action / Zeeman / Stokomani / Kiabi / Carrefour / IKEA / King Jouet',
         links: []
       },
       {
-        id: 'arche-jeux', order: 21, category: 'eveil', icon: '🎠',
+        id: 'arche-jeux', order: 22, category: 'eveil', icon: '🎠',
         title: 'Arche de jeux (poussette, cosy ou transat)',
         desc: 'Pour amuser bébé en promenade ou dans son transat.',
         shops: 'Amazon',
@@ -554,84 +563,84 @@
         ]
       },
       {
-        id: 'turbulettes-ete', order: 22, category: 'vetements', icon: '☁️',
+        id: 'turbulettes-ete', order: 23, category: 'vetements', icon: '☁️',
         title: '2 turbulettes / gigoteuses d’été légères (0–6 mois)',
         desc: 'En coton léger, teintes douces (blanc, écru, beige, camel, bleu doux).',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Orchestra / Grandes surfaces',
         links: []
       },
       {
-        id: 'bodies-ml-1m', order: 23, category: 'vetements', icon: '👕',
+        id: 'bodies-ml-1m', order: 24, category: 'vetements', icon: '👕',
         title: 'Taille 1 mois : 6 bodies manches longues',
         desc: 'Ouverture croisée pratique pour les premiers jours.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
         links: []
       },
       {
-        id: 'bodies-mc-1m', order: 24, category: 'vetements', icon: '👕',
+        id: 'bodies-mc-1m', order: 25, category: 'vetements', icon: '👕',
         title: 'Taille 1 mois : 6 bodies manches courtes',
         desc: 'En coton doux, coloris naturels ou bleu doux.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
         links: []
       },
       {
-        id: 'pyjamas-1m', order: 25, category: 'vetements', icon: '🌙',
+        id: 'pyjamas-1m', order: 26, category: 'vetements', icon: '🌙',
         title: 'Taille 1 mois : 6 pyjamas légers en coton',
         desc: 'Pyjamas confortables en coton léger.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
         links: []
       },
       {
-        id: 'gilets-chaussettes-1m', order: 26, category: 'vetements', icon: '🧦',
+        id: 'gilets-chaussettes-1m', order: 27, category: 'vetements', icon: '🧦',
         title: 'Taille 1 mois : 3 gilets fins en coton & 6 paires de chaussettes fines',
         desc: 'Petits gilets légers et chaussettes douces assorties.',
         shops: 'Zeeman / Action / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Primark',
         links: []
       },
       {
-        id: 'bodies-3m', order: 27, category: 'vetements', icon: '👕',
+        id: 'bodies-3m', order: 28, category: 'vetements', icon: '👕',
         title: 'Taille 3 mois : 8 bodies manches courtes & 3 bodies débardeurs',
         desc: 'Idéal pour la belle saison en coton respirant.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark / Grandes surfaces',
         links: []
       },
       {
-        id: 'pyjamas-3m', order: 28, category: 'vetements', icon: '🌙',
+        id: 'pyjamas-3m', order: 29, category: 'vetements', icon: '🌙',
         title: 'Taille 3 mois : 6 pyjamas légers en coton',
         desc: 'Pyjamas légers en coton doux.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
         links: []
       },
       {
-        id: 'tenues-gilets-3m', order: 29, category: 'vetements', icon: '☀️',
+        id: 'tenues-gilets-3m', order: 30, category: 'vetements', icon: '☀️',
         title: 'Taille 3 mois : 4 tenues d’été & 2 gilets fins en coton',
         desc: 'Barboteuses ou ensembles shorts/t-shirts avec petits gilets fins.',
         shops: 'Action / Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Orchestra',
         links: []
       },
       {
-        id: 'capes-bain', order: 30, category: 'vetements', icon: '🧖',
+        id: 'capes-bain', order: 31, category: 'vetements', icon: '🧖',
         title: 'Langes & Bain : 3 capes de bain',
         desc: 'Capes de bain douces et absorbantes.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / H&M / Orchestra / Grandes surfaces',
         links: []
       },
       {
-        id: 'langes-coton-hydrophiles', order: 31, category: 'vetements', icon: '🧣',
+        id: 'langes-coton-hydrophiles', order: 32, category: 'vetements', icon: '🧣',
         title: 'Langes & Bain : 10 langes classiques en coton & 4 grands langes hydrophiles',
         desc: 'Indispensables au quotidien, en blanc, écru, beige, camel ou bleu doux.',
         shops: 'Action / Zeeman / Kiabi / Gémo / La Halle / H&M / Primark / Grandes surfaces',
         links: []
       },
       {
-        id: 'bavoirs-1er-age', order: 32, category: 'vetements', icon: '👶',
+        id: 'bavoirs-1er-age', order: 33, category: 'vetements', icon: '👶',
         title: 'Langes & Bain : 10 bavoirs en tissu 1er âge',
         desc: 'Bavoirs souples et absorbants pour les premiers mois.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Primark',
         links: []
       },
       {
-        id: 'chapeaux-soleil', order: 33, category: 'vetements', icon: '👒',
+        id: 'chapeaux-soleil', order: 34, category: 'vetements', icon: '👒',
         title: 'Accessoires Été : 2 chapeaux de soleil / bobs (1 en 1–3 mois, 1 en 3–6 mois)',
         desc: 'Pour protéger bébé du soleil lors des promenades estivales.',
         shops: 'Zeeman / Kiabi / Gémo / La Halle / C&A / H&M / Tape à l’œil / Primark',
