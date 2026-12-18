@@ -183,11 +183,21 @@
     <div class="text-center max-w-2xl mx-auto mb-7">
       <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand-800 mb-2">Nos idées et références pour accueillir bébé</h2>
       <p class="text-sm sm:text-base text-sand-600">
-        Filtrez par catégorie, cliquez sur les liens pour voir les modèles repérés, puis cochez l’article choisi.
+        Filtrez par catégorie ou par enseigne, cliquez sur les liens pour voir les modèles repérés, puis cochez l’article choisi.
       </p>
     </div>
 
-    <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+    <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-4"></div>
+
+    <!-- Filtre par enseigne -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+      <label for="shop-filter" class="text-xs font-semibold text-sand-600">🛍️ Filtrer par enseigne :</label>
+      <select id="shop-filter"
+        class="cursor-pointer px-3.5 py-2 rounded-full bg-white border border-cream-200 text-xs sm:text-sm font-semibold text-sand-800 shadow-sm focus:outline-none focus:border-softblue-500">
+        <option value="all">Toutes les enseignes</option>
+      </select>
+    </div>
+
     <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
   </main>
 
@@ -816,6 +826,7 @@
     const itemsCol = collection(db, "items");
 
     let activeCategory = 'all';
+    let activeShop = 'all';
     let selectedItemId = null;
     let editingItemId = null;
     let pendingDeleteId = null;
@@ -860,6 +871,7 @@
     onSnapshot(query(itemsCol, orderBy("order", "asc")), (snapshot) => {
       items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById('sync-status').textContent = '✓ Liste synchronisée en direct';
+      renderShopFilter();
       renderItems();
       if (!initialScrollDone) {
         initialScrollDone = true;
@@ -917,9 +929,38 @@
       });
     }
 
+    function renderShopFilter() {
+      const select = document.getElementById('shop-filter');
+      if (!select) return;
+
+      const shopSet = new Set();
+      items.forEach(item => {
+        if (!item.shops) return;
+        item.shops.split('/').forEach(s => {
+          const cleaned = s.trim();
+          if (cleaned) shopSet.add(cleaned);
+        });
+      });
+
+      const sortedShops = Array.from(shopSet).sort((a, b) => a.localeCompare(b, 'fr'));
+      select.innerHTML = `<option value="all">Toutes les enseignes</option>` +
+        sortedShops.map(shop =>
+          `<option value="${escapeHtml(shop)}" ${activeShop === shop ? 'selected' : ''}>${escapeHtml(shop)}</option>`
+        ).join('');
+    }
+
+    document.getElementById('shop-filter').addEventListener('change', (e) => {
+      activeShop = e.target.value;
+      renderItems();
+    });
+
     function renderItems() {
       const grid = document.getElementById('items-grid');
-      const filtered = activeCategory === 'all' ? items : items.filter(i => i.category === activeCategory);
+      const filtered = items.filter(i => {
+        const matchCat = activeCategory === 'all' || i.category === activeCategory;
+        const matchShop = activeShop === 'all' || (i.shops && i.shops.toLowerCase().includes(activeShop.toLowerCase()));
+        return matchCat && matchShop;
+      });
 
       const checkedCount = items.filter(i => i.checked).length;
       document.getElementById('stat-available').textContent = items.length - checkedCount;
